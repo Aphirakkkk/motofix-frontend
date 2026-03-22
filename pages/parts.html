@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คลังอะไหล่ — MotoFix Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.parts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.part-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.part-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.part-card.critical::before { background: var(--red); }
+.part-card.warning::before { background: var(--yellow); }
+.part-card.ok::before { background: var(--green); }
+.part-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+.pc-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.pc-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.pc-category { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.pc-status-badge {
+  font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: 10px; white-space: nowrap;
+}
+.pc-status-badge.critical { background: var(--red-dim); color: #fca5a5; }
+.pc-status-badge.warning { background: var(--yellow-dim); color: #FDE68A; }
+.pc-status-badge.ok { background: var(--green-dim); color: #86EFAC; }
+.pc-qty-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+.pc-qty-val { font-family: var(--font-display); font-size: 32px; color: var(--text-primary); line-height: 1; }
+.pc-qty-unit { font-size: 13px; color: var(--text-secondary); }
+.pc-qty-min { font-size: 11px; color: var(--text-muted); margin-left: auto; font-family: var(--font-mono); }
+.pc-progress { height: 5px; background: var(--bg-input); border-radius: 3px; margin-bottom: 12px; }
+.pc-bar { height: 100%; border-radius: 3px; }
+.pc-bar.critical { background: var(--red); }
+.pc-bar.warning { background: var(--yellow); }
+.pc-bar.ok { background: var(--green); }
+.pc-footer { display: flex; gap: 8px; }
+.pc-btn { flex: 1; padding: 7px; border-radius: var(--radius-sm); font-size: 12px; font-family: var(--font-body); cursor: pointer; transition: all 0.15s; text-align: center; }
+.pc-btn-primary { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(249,115,22,0.25); }
+.pc-btn-primary:hover { background: var(--orange); color: #fff; }
+.pc-btn-ghost { background: none; border: 1px solid var(--border); color: var(--text-secondary); }
+.pc-btn-ghost:hover { border-color: var(--border-light); color: var(--text-primary); }
+.summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#F97316" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="#F97316"/><line x1="14" y1="1" x2="14" y2="6" stroke="#F97316" stroke-width="1.5"/><line x1="14" y1="22" x2="14" y2="27" stroke="#F97316" stroke-width="1.5"/><line x1="1" y1="14" x2="6" y2="14" stroke="#F97316" stroke-width="1.5"/><line x1="22" y1="14" x2="27" y2="14" stroke="#F97316" stroke-width="1.5"/></svg></div>
+      <div><div class="brand-name">MotoFix<span>Pro</span></div><div class="brand-sub">ระบบจัดการร้านซ่อม</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">หลัก</div>
+      <a href="../index.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zm-7 7h5v5H2V9zm7 0h5v5H9V9z"/></svg>Dashboard</a>
+      <a href="jobs.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="1.5"/><line x1="5" y1="5" x2="11" y2="5"/><line x1="5" y1="8" x2="11" y2="8"/><line x1="5" y1="11" x2="8" y2="11"/></svg>งานซ่อม</a>
+      <a href="customers.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>ลูกค้า</a>
+      <div class="nav-section-label">คลัง & การเงิน</div>
+      <a href="parts.html" class="nav-item active"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="7" width="12" height="7" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg>คลังอะไหล่<span class="nav-badge danger">2</span></a>
+      <a href="invoices.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="1"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="11" y2="9"/></svg>ใบแจ้งหนี้</a>
+    </nav>
+    <div class="sidebar-footer"><div class="user-chip"><div class="user-avatar">ร</div><div><div class="user-name">เจ้าของร้าน</div><div class="user-role">Admin</div></div></div></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title"><span class="page-label">คลังอะไหล่</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap" style="width:220px">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4.5"/><line x1="9.7" y1="9.7" x2="13" y2="13"/></svg>
+          <input type="text" id="partsSearch" placeholder="ค้นหาอะไหล่...">
+        </div>
+        <button class="btn-primary" onclick="openAddPart()">+ เพิ่มอะไหล่</button>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <div class="summary-row">
+        <div class="stat-card animate-in" style="--delay:.05s">
+          <div class="stat-icon orange"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="12" height="8" rx="1"/><path d="M6 8V6a3 3 0 016 0v2"/></svg></div>
+          <div class="stat-body"><div class="stat-label">อะไหล่ทั้งหมด</div><div class="stat-value" id="totalParts">0</div><div class="stat-delta neutral">รายการ</div></div>
+        </div>
+        <div class="stat-card animate-in" style="--delay:.1s">
+          <div class="stat-icon red"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2L17 16H1L9 2z"/><rect x="8.3" y="7" width="1.4" height="5" rx=".7"/><circle cx="9" cy="14" r=".8"/></svg></div>
+          <div class="stat-body"><div class="stat-label">ใกล้หมด / หมด</div><div class="stat-value warning-val" id="lowParts">0</div><div class="stat-delta danger">ต้องสั่งเพิ่ม</div></div>
+        </div>
+        <div class="stat-card animate-in" style="--delay:.15s">
+          <div class="stat-icon green"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,10 7,14 15,4"/></svg></div>
+          <div class="stat-body"><div class="stat-label">สถานะปกติ</div><div class="stat-value" id="okParts">0</div><div class="stat-delta up">รายการ</div></div>
+        </div>
+      </div>
+
+      <div id="alertPartsWrapper"></div>
+
+      <div class="parts-grid animate-in" style="--delay:.2s" id="partsGrid"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD PART MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeAddPart()">
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">เพิ่มอะไหล่ใหม่</h2><button class="modal-close" onclick="closeAddPart()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>ชื่ออะไหล่ <span class="req">*</span></label><input type="text" id="p-name" placeholder="เช่น น้ำมันเครื่อง 10W-40"></div>
+      <div class="form-row">
+        <div class="form-group"><label>จำนวนคงเหลือ <span class="req">*</span></label><input type="number" id="p-qty" placeholder="0"></div>
+        <div class="form-group"><label>หน่วย</label><input type="text" id="p-unit" placeholder="ลิตร / ชิ้น / อัน"></div>
+      </div>
+      <div class="form-group"><label>จำนวนขั้นต่ำ (แจ้งเตือน)</label><input type="number" id="p-min" placeholder="5"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeAddPart()">ยกเลิก</button>
+      <button class="btn-primary" onclick="submitAddPart()">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script>
+const PARTS_DATA = [
+  { name: 'น้ำมันเครื่อง 10W-40', qty: 2, min: 10, unit: 'ลิตร', category: 'น้ำมัน' },
+  { name: 'ผ้าเบรคหน้า Honda', qty: 1, min: 5, unit: 'ชิ้น', category: 'เบรค' },
+  { name: 'หัวเทียน NGK', qty: 8, min: 10, unit: 'อัน', category: 'เครื่องยนต์' },
+  { name: 'โซ่ 428H', qty: 15, min: 5, unit: 'เส้น', category: 'ส่งกำลัง' },
+  { name: 'ยาง Michelin 100/80', qty: 4, min: 2, unit: 'เส้น', category: 'ยาง' },
+  { name: 'ไส้กรองอากาศ', qty: 6, min: 3, unit: 'ชิ้น', category: 'กรอง' },
+];
+
+function getStatus(p) {
+  if (p.qty === 0) return 'critical';
+  if (p.qty < p.min) return p.qty <= p.min * 0.3 ? 'critical' : 'warning';
+  return 'ok';
+}
+
+function renderParts(data) {
+  const grid = document.getElementById('partsGrid');
+  const critical = data.filter(p => getStatus(p) !== 'ok');
+  document.getElementById('totalParts').textContent = data.length;
+  document.getElementById('lowParts').textContent = data.filter(p => getStatus(p) !== 'ok').length;
+  document.getElementById('okParts').textContent = data.filter(p => getStatus(p) === 'ok').length;
+
+  if (critical.length > 0) {
+    document.getElementById('alertPartsWrapper').innerHTML = `
+      <div class="alert-banner" style="margin-bottom:16px">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="#fca5a5"><path d="M7 0L14 14H0L7 0z" opacity=".8"/><rect x="6.3" y="5" width="1.4" height="5" rx=".7"/><circle cx="7" cy="12" r=".8"/></svg>
+        <span>พบ <strong>${critical.length} รายการ</strong> ที่ต้องสั่งเพิ่ม: ${critical.map(p=>p.name).join(', ')}</span>
+      </div>
+    `;
+  }
+
+  grid.innerHTML = data.map(p => {
+    const st = getStatus(p);
+    const pct = Math.min(Math.round((p.qty / (p.min * 2)) * 100), 100);
+    const label = st === 'critical' ? 'ใกล้หมด!' : st === 'warning' ? 'พอใช้' : 'ปกติ';
+    return `
+    <div class="part-card ${st}">
+      <div class="pc-header">
+        <div>
+          <div class="pc-name">${p.name}</div>
+          <div class="pc-category">${p.category}</div>
+        </div>
+        <span class="pc-status-badge ${st}">${label}</span>
+      </div>
+      <div class="pc-qty-row">
+        <span class="pc-qty-val">${p.qty}</span>
+        <span class="pc-qty-unit">${p.unit}</span>
+        <span class="pc-qty-min">ขั้นต่ำ: ${p.min}</span>
+      </div>
+      <div class="pc-progress"><div class="pc-bar ${st}" style="width:${pct}%"></div></div>
+      <div class="pc-footer">
+        <button class="pc-btn pc-btn-primary" onclick="addStock(this, '${p.name}')">+ เติมสต็อก</button>
+        <button class="pc-btn pc-btn-ghost">แก้ไข</button>
+      </div>
+    </div>
+    `;
+  }).join('');
+}
+
+function addStock(btn, name) {
+  const qty = prompt(`เติมสต็อก "${name}" จำนวนเท่าไร?`, '10');
+  if (!qty || isNaN(qty)) return;
+  const part = PARTS_DATA.find(p => p.name === name);
+  if (part) { part.qty += parseInt(qty); renderParts(PARTS_DATA); }
+}
+
+function openAddPart() { document.getElementById('modalOverlay').classList.add('active'); }
+function closeAddPart() { document.getElementById('modalOverlay').classList.remove('active'); }
+
+function submitAddPart() {
+  const name = document.getElementById('p-name').value.trim();
+  const qty = parseInt(document.getElementById('p-qty').value) || 0;
+  if (!name) return;
+  PARTS_DATA.push({ name, qty, min: parseInt(document.getElementById('p-min').value) || 5, unit: document.getElementById('p-unit').value || 'ชิ้น', category: 'อื่นๆ' });
+  renderParts(PARTS_DATA); closeAddPart();
+}
+
+document.getElementById('partsSearch').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  renderParts(q ? PARTS_DATA.filter(p => p.name.toLowerCase().includes(q)) : PARTS_DATA);
+});
+
+renderParts(PARTS_DATA);
+</script>
+</body>
+</html>

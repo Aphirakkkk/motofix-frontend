@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใบแจ้งหนี้ — MotoFix Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#F97316" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="#F97316"/><line x1="14" y1="1" x2="14" y2="6" stroke="#F97316" stroke-width="1.5"/><line x1="14" y1="22" x2="14" y2="27" stroke="#F97316" stroke-width="1.5"/><line x1="1" y1="14" x2="6" y2="14" stroke="#F97316" stroke-width="1.5"/><line x1="22" y1="14" x2="27" y2="14" stroke="#F97316" stroke-width="1.5"/></svg></div>
+      <div><div class="brand-name">MotoFix<span>Pro</span></div><div class="brand-sub">ระบบจัดการร้านซ่อม</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">หลัก</div>
+      <a href="../index.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zm-7 7h5v5H2V9zm7 0h5v5H9V9z"/></svg>Dashboard</a>
+      <a href="jobs.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="1.5"/><line x1="5" y1="5" x2="11" y2="5"/><line x1="5" y1="8" x2="11" y2="8"/><line x1="5" y1="11" x2="8" y2="11"/></svg>งานซ่อม</a>
+      <a href="customers.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>ลูกค้า</a>
+      <div class="nav-section-label">คลัง & การเงิน</div>
+      <a href="parts.html" class="nav-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="7" width="12" height="7" rx="1"/><path d="M5 7V5a3 3 0 016 0v2"/></svg>คลังอะไหล่<span class="nav-badge danger">2</span></a>
+      <a href="invoices.html" class="nav-item active"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="1"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="11" y2="9"/></svg>ใบแจ้งหนี้</a>
+    </nav>
+    <div class="sidebar-footer"><div class="user-chip"><div class="user-avatar">ร</div><div><div class="user-name">เจ้าของร้าน</div><div class="user-role">Admin</div></div></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left"><div class="topbar-title"><span class="page-label">ใบแจ้งหนี้</span></div></div>
+      <div class="topbar-right"><button class="btn-primary" onclick="alert('สร้างใบแจ้งหนี้ใหม่')">+ สร้างใบแจ้งหนี้</button></div>
+    </header>
+    <div class="content-area">
+      <div class="panel animate-in">
+        <div class="panel-header">
+          <div class="panel-title"><span class="title-dot orange"></span>รายการใบแจ้งหนี้</div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>เลขที่</th><th>ลูกค้า</th><th>งานซ่อม</th><th>วันที่</th><th>ยอดรวม</th><th>สถานะ</th><th></th></tr></thead>
+            <tbody id="invoiceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const INVOICES = [
+  { no: 'INV-0010', customer: 'วิชัย แข็งแรง', job: 'เปลี่ยนยางหน้า-หลัง', date: '2025-03-21', amount: 1200, paid: true },
+  { no: 'INV-0009', customer: 'นิดา สดใส', job: 'ซ่อมไฟหน้า + แบต', date: '2025-03-21', amount: 680, paid: true },
+  { no: 'INV-0008', customer: 'สมชาย ใจดี', job: 'เปลี่ยนโซ่ + น้ำมัน', date: '2025-03-22', amount: 850, paid: false },
+  { no: 'INV-0007', customer: 'มานี รักดี', job: 'ตรวจเช็กเครื่องยนต์', date: '2025-03-22', amount: 500, paid: false },
+];
+document.getElementById('invoiceBody').innerHTML = INVOICES.map(inv => `
+  <tr>
+    <td class="job-id">${inv.no}</td>
+    <td class="customer-name">${inv.customer}</td>
+    <td class="job-detail">${inv.job}</td>
+    <td style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono)">${inv.date}</td>
+    <td class="price-val">฿${inv.amount.toLocaleString('th-TH')}</td>
+    <td><span class="badge ${inv.paid ? 'done' : 'waiting'}">${inv.paid ? 'ชำระแล้ว' : 'รอชำระ'}</span></td>
+    <td><button class="action-btn" onclick="alert('พิมพ์ใบเสร็จ ${inv.no}')">พิมพ์</button></td>
+  </tr>
+`).join('');
+</script>
+</body>
+</html>
